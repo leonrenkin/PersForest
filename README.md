@@ -166,17 +166,18 @@ Delaunay–Čech takes about the same time):
 
 ¹ One run.
 
-**Cubical grids** (top-cell filtration; one run per size). Uniform noise is the
-slowest input; smooth images, closer to real data, are 1.4–3× faster:
+**Cubical grids** (top-cell filtration; smooth field: one run, uniform noise:
+median of 3 runs). Uniform noise is the slowest input; smooth images, closer to
+real data, are 1.4–3× faster:
 
 | Grid | Cells | Smooth field | Uniform noise | Memory |
 | --- | ---: | ---: | ---: | ---: |
-| 1024² | 1.0 M | 0.20 s | 0.32 s | 0.4 GiB |
-| 2048² | 4.2 M | 0.86 s | 1.7 s | 1.2–1.4 GiB |
+| 1024² | 1.0 M | 0.20 s | 0.28 s | 0.4 GiB |
+| 2048² | 4.2 M | 0.86 s | 1.9 s | 1.2–1.4 GiB |
 | 4096² | 16.8 M | 4.2 s | 10 s | 4.6–5.5 GiB |
-| 8192² | 67.1 M | 18 s | 52 s | 18 GiB |
-| 128³ | 2.1 M | 0.47 s | 0.67 s | 0.8 GiB |
-| 256³ | 16.8 M | 5.7 s | 8.7 s | 5.8–6.6 GiB |
+| 8192² | 67.1 M | 18 s | 49 s | 18–20 GiB |
+| 128³ | 2.1 M | 0.47 s | 0.70 s | 0.8–0.9 GiB |
+| 256³ | 16.8 M | 5.7 s | 8.8 s | 5.8–6.6 GiB |
 
 Memory grows linearly with the input size, so it usually limits the input size
 before time does. The engine is single-threaded; the 3D point-cloud builder
