@@ -522,9 +522,9 @@ def plot_benchmark_row(
         "font.family": "serif",
         "font.size": 9,
         "axes.labelsize": 8,
-        "xtick.labelsize": 6,
-        "ytick.labelsize": 6,
-        "legend.fontsize": 6,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
         "axes.titlesize": 10,
         "figure.dpi": 300,
         "axes.grid": False,
@@ -540,7 +540,7 @@ def plot_benchmark_row(
     inches_per_pt = 1/72.27
     width = latex_linewidth * inches_per_pt
     
-    fig, axes = plt.subplots(1, 2, figsize=(width*0.7, 0.5*width*0.7), gridspec_kw={"width_ratios": [1, 1]}, sharey="row", layout='constrained')
+    fig, axes = plt.subplots(1, 2, figsize=(width*0.8, 0.5*width*0.8), gridspec_kw={"width_ratios": [1, 1]}, sharey="row", layout='constrained')
 
     for _, col, bench_name, methods, log_scale in layout:
         plot_runtimes_from_csv(

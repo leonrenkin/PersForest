@@ -154,6 +154,45 @@ def simplex_orientation(simplex: Sequence[int], point_cloud: NDArray) -> int:
         ) from error
 
 
+def _alpha_simplex_orientation(simplex: Sequence[int], point_cloud: NDArray) -> int:
+    """Orientation of a top simplex of a Gudhi alpha complex.
+
+    Gudhi builds the Delaunay triangulation with exact predicates, but can
+    return flat or nearly flat slivers on the convex hull, for example for
+    collinear sample points. Their filtration values are huge, far beyond
+    typical scales. A nearly flat simplex gets the exact sign of its
+    determinant (computed from the float coordinates with rational
+    arithmetic); an exactly flat simplex gets orientation 0, so it adds no
+    oriented boundary.
+    """
+    try:
+        return simplex_orientation(simplex=simplex, point_cloud=point_cloud)
+    except ValueError:
+        pass
+    from fractions import Fraction
+
+    base = point_cloud[simplex[0]]
+    M = [[Fraction(float(x)) - Fraction(float(b)) for x, b in zip(point_cloud[i], base)]
+         for i in simplex[1:]]
+    n = len(M)
+    sign = 1
+    for i in range(n):
+        pivot = next((r for r in range(i, n) if M[r][i] != 0), None)
+        if pivot is None:
+            return 0
+        if pivot != i:
+            M[i], M[pivot] = M[pivot], M[i]
+            sign = -sign
+        if M[i][i] < 0:
+            sign = -sign
+        for r in range(i + 1, n):
+            factor = M[r][i] / M[i][i]
+            if factor:
+                for c in range(i, n):
+                    M[r][c] -= factor * M[i][c]
+    return sign
+
+
 def _validate_filtration(
     filtration: Iterable[tuple[Sequence[int], float]],
     n_points: int,
@@ -704,6 +743,7 @@ class PersistenceForest:
 
         self.levels: list[float] = []               #Critical filtration values, might give duplicates in current implementation
 
+        self._is_alpha_filtration = filtration is None
         if filtration is None:
             start = time.perf_counter()
             self.simplex_tree = gd.AlphaComplex(points=self.point_cloud).create_simplex_tree(output_squared_values=False)
@@ -991,7 +1031,10 @@ class PersistenceForest:
             #print("active_node_ids",self._active_node_ids)
             
             if len(simplex) == self.dim+1:
-                orientation = simplex_orientation(simplex=simplex, point_cloud=self.point_cloud)
+                if self._is_alpha_filtration:
+                    orientation = _alpha_simplex_orientation(simplex=simplex, point_cloud=self.point_cloud)
+                else:
+                    orientation = simplex_orientation(simplex=simplex, point_cloud=self.point_cloud)
 
                 new_node = self.add_leaf( simplex=simplex, filt_val=filt_val, orientation = orientation)
 

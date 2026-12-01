@@ -402,7 +402,9 @@ def curvature_excess(points: Iterable[Tuple[float, float]], normalize: bool = Tr
     float
         Excess curvature normalized by 2π.
     """
-    K = total_curvature(points) - 2.0*math.pi
+    # Total curvature of a closed polygon is at least 2π (Fenchel), so negative
+    # values are floating-point rounding; clamp them to keep measurements >= 0.
+    K = max(total_curvature(points) - 2.0*math.pi, 0.0)
     if normalize:
         K /= (2.0*math.pi)
     return K 

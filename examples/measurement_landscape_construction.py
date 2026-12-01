@@ -39,9 +39,9 @@ plt.rcParams.update(
         "font.family": "serif",
         "font.size": 9,
         "axes.labelsize": 8,
-        "xtick.labelsize": 6,
-        "ytick.labelsize": 6,
-        "legend.fontsize": 6,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
         "axes.titlesize": 10,
         "figure.dpi": 300,
         "axes.grid": False,
@@ -216,9 +216,9 @@ def plot_measurement_landscape_construction(
             xlim=point_x_range,
             ylim=point_y_range,
             aspect="equal",
-            title=rf"$t_{{{time_index}}}={filtration_value:.1f}$",
+            title=rf"$t_{{{time_index}}}={filtration_value:g}$",
         )
-        snapshot_ax.title.set_fontsize(6)
+        snapshot_ax.title.set_fontsize(8)
         snapshot_ax.set_axis_off()
 
     forest.plot_barcode(
@@ -239,7 +239,7 @@ def plot_measurement_landscape_construction(
             bar_index,
             rf"$I_{{{bar_index + 1}}}$",
             color=color_map[bar],
-            fontsize=6,
+            fontsize=8,
             ha="left",
             va="center",
             clip_on=False,

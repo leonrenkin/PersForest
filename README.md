@@ -6,14 +6,19 @@ https://doi.org/10.48550/arXiv.2512.09668.
 
 ## Paper version and citation
 
-Release `v0.1.0` is the version of the code used for the results and figures
-in the paper. It is archived on Zenodo; the DOI is shown on the GitHub release
-page and in the README on the `main` branch. Later versions may change the
-API and numerical results, so use `v0.1.0` to reproduce the paper:
+Release `v0.1.1` is the version of the code to use for the results and
+figures in the paper. It is `v0.1.0` (archived on Zenodo; the DOI is shown on
+the GitHub release page and in the README on the `main` branch) with the
+fixes needed to regenerate every figure; see [`CHANGELOG.md`](CHANGELOG.md).
+Later versions may change the API and numerical results, so use `v0.1.1` to
+reproduce the paper:
 
 ```bash
-pip install "persforest @ git+https://github.com/leonrenkin/persforest.git@v0.1.0"
+pip install "persforest @ git+https://github.com/leonrenkin/persforest.git@v0.1.1"
 ```
+
+The dependency versions used for the paper (Python 3.13, Gudhi 3.11.0) are
+pinned in [`poetry.lock`](poetry.lock).
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
@@ -28,6 +33,10 @@ generates the seeded point clouds, `featurize_point_clouds.py` computes the
 features, and `loop_tendril_regression.ipynb` fits and evaluates the
 regressions. Intermediate data is written to `outputs/` together with the
 seeds and parameters used.
+
+The runtime benchmark figure is plotted by `examples/benchmark.py` from the
+timings recorded for the paper in `benchmarks/*.csv`; re-running the
+benchmark suites measures new timings on your machine.
 
 ## What this repo provides
 - `PersistenceForest` (primary entry point) builds the forest of optimal cycles for an alpha complex by default, together with barcodes and cycle representatives over the filtration. Custom simplicial filtrations are also supported under the requirements below.

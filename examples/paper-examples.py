@@ -11,9 +11,9 @@ plt.rcParams.update({
     "font.family": "serif",
     "font.size": 9,
     "axes.labelsize": 8,
-    "xtick.labelsize": 6,
-    "ytick.labelsize": 6,
-    "legend.fontsize": 6,
+    "xtick.labelsize": 8,
+    "ytick.labelsize": 8,
+    "legend.fontsize": 8,
     "axes.titlesize": 10,
     "figure.dpi": 300,
     "axes.grid": False,
@@ -229,9 +229,8 @@ from persforest.cycle_rep_vectorisations import signed_chain_circularity_complem
 # filtration scale, snapshot times, and unsigned measurement.
 construction_scale = 10.0
 forest = PersistenceForest(construction_scale * sample_mixed_bouquet(seed=16))
-snapshot_times = construction_scale * np.array(
-    [0.00, 0.10, 0.17, 0.28, 0.39, 0.52, 0.70, 1.05]
-)
+# Snapshot times in alpha-radius units (filtration values are radii).
+snapshot_times = np.array([0, 0.5, 0.85, 1.4, 1.95, 2.6, 3.5, 5.25])
 fig_bouquet_construction = plot_measurement_landscape_construction(
     forest,
     snapshot_times,
@@ -249,6 +248,105 @@ fig_bouquet_construction.savefig(
 )
 plt.show()
 
+
+# %% Six-hole cycle snapshots and persistence forest
+from persforest import PersistenceForest
+seed = 5
+x_max =15
+from point_cloud_sampling import sample_points_without_balls
+points_with_6_holes = sample_points_without_balls(3000, dim=2, num_discs=6, radius_range=[0.09,0.15], seed=seed) * 100
+forest_6_holes = PersistenceForest(points_with_6_holes)
+
+six_hole_snapshot_times = [0, 1.5, 3, 6, 10, 13]
+six_hole_min_bar_length = 2
+fig_six_hole_forest = plt.figure(figsize=(0.8*width, 0.35 * width), layout="constrained")
+six_hole_grid = fig_six_hole_forest.add_gridspec(
+    2, len(six_hole_snapshot_times), height_ratios=[1, 0.7], hspace=0.0
+)
+six_hole_snapshot_axes = []
+for index, filtration_value in enumerate(six_hole_snapshot_times):
+    ax_snapshot = fig_six_hole_forest.add_subplot(six_hole_grid[0, index])
+    forest_6_holes.plot_at_filtration(
+        filt_val=filtration_value,
+        ax=ax_snapshot,
+        show=False,
+        title="",
+        coloring="bars",
+        min_bar_length=six_hole_min_bar_length,
+        vertex_size=0.1,
+        cycle_zorder=7,
+        style_2d={"complex_face_alpha": 0.07, 
+                  "complex_edge_width": 0.1,
+                  "cycle_edge_width": 1, 
+                  "point_alpha": 0.8,
+                  "complex_edge_alpha": 0.4},
+    )
+    ax_snapshot.set(xlim=(0, 100), ylim=(0, 100), aspect="equal",
+                    title=rf"$t={filtration_value:g}$")
+    ax_snapshot.title.set_fontsize(8)
+    ax_snapshot.set_axis_off()
+    six_hole_snapshot_axes.append(ax_snapshot)
+
+ax_six_hole_forest = fig_six_hole_forest.add_subplot(six_hole_grid[1, :])
+forest_6_holes.plot_persistence_forest(
+    ax=ax_six_hole_forest,
+    show=False,
+    orientation="horizontal",
+    coloring="bars",
+    min_bar_length=six_hole_min_bar_length,
+    linewidth=1,
+    tree_gap =1,
+    title="",
+    node_size = 5,
+    node_alpha = None,
+    nodes = "all",
+    ylabel=None,
+    descending = False,
+)
+ax_six_hole_forest.set_xlabel("filtration value", labelpad=-2)
+ax_six_hole_forest.set_xlim(0, x_max)
+ax_six_hole_forest.set_xticks([0, 5, 10, 15])
+ax_six_hole_forest.margins(y=0.1)
+six_hole_connection_height = 1.05
+for filtration_value in six_hole_snapshot_times:
+    ax_six_hole_forest.axvline(
+        filtration_value,
+        color="0.82",
+        linewidth=0.45,
+        linestyle=":",
+        zorder=0,
+        ymax=six_hole_connection_height,
+        clip_on=False,
+    )
+    ax_six_hole_forest.scatter(
+        filtration_value, six_hole_connection_height,
+        s=8, facecolor="white", edgecolor="0.4",
+        linewidth=0.55, transform=ax_six_hole_forest.get_xaxis_transform(),
+        clip_on=False, zorder=4,
+    )
+
+# Resolve constrained layout before placing leaders between the axes.
+fig_six_hole_forest.canvas.draw()
+for ax_snapshot, filtration_value in zip(
+    six_hole_snapshot_axes, six_hole_snapshot_times
+):
+    leader = ConnectionPatch(
+        xyA=(0.5, 0.0),
+        coordsA=ax_snapshot.transAxes,
+        xyB=(filtration_value, six_hole_connection_height),
+        coordsB=ax_six_hole_forest.get_xaxis_transform(),
+        arrowstyle="-", shrinkA=0.0, shrinkB=0.0,
+        color="0.55", linewidth=0.5, clip_on=False, zorder=1,
+    )
+    leader.set_in_layout(False)
+    fig_six_hole_forest.add_artist(leader)
+
+fig_six_hole_forest.savefig(
+    f"paper_figures/circle_6holes_cycle_snapshots_forest_seed{seed}.pdf",
+    dpi=300,
+    transparent=True,
+)
+plt.show()
 
 #%% Non-circularity landscapes
 cmap = "viridis"
@@ -285,7 +383,7 @@ forest_6_holes.plot_measurement_landscapes(ax=axes[1],
 axes[1].set_title("Persistence Landscapes", fontsize = 10)
 axes[1].legend(
     frameon=False,
-    fontsize=6,
+    fontsize=8,
     handlelength=0.8,   # length of colored line segment
     #handletextpad=0.3,  # gap between line and text
     borderpad=0.2,      # padding inside legend box
@@ -313,7 +411,7 @@ forest_6_holes.plot_measurement_landscapes(ax=axes[2],
 axes[2].set_title("Non-Circularity Landscapes")
 axes[2].legend(
     frameon=False,
-    fontsize=6,
+    fontsize=8,
     handlelength=0.8,   # length of colored line segment
     #handletextpad=0.3,  # gap between line and text
     borderpad=0.2,      # padding inside legend box
@@ -370,7 +468,7 @@ forest_6_holes.plot_measurement_landscapes(ax=axes[1],
 axes[1].set_title("Persistence Landscapes", fontsize = 10)
 axes[1].legend(
     frameon=False,
-    fontsize=6,
+    fontsize=8,
     handlelength=0.8,   # length of colored line segment
     #handletextpad=0.3,  # gap between line and text
     borderpad=0.2,      # padding inside legend box
@@ -398,7 +496,7 @@ forest_6_holes.plot_measurement_landscapes(ax=axes[2],
 axes[2].set_title("Hull Area Deficit Landscapes")
 axes[2].legend(
     frameon=False,
-    fontsize=6,
+    fontsize=8,
     handlelength=0.8,   # length of colored line segment
     #handletextpad=0.3,  # gap between line and text
     borderpad=0.2,      # padding inside legend box
@@ -427,18 +525,18 @@ fig, axes = plt.subplots(ncols=3, figsize=(width,width*0.39), dpi=300, gridspec_
 cycle_rep_style_2d = {"point_color": "0.2", "point_alpha": 0.9}
 
 forest_6_holes.plot_barcode_cycle_reps(relative_position=0, min_bar_length=5, coloring="bars", linewidth_cycle=1.2, ax=axes[0], show=False, remove_double_edges=True, vertex_size=1, style_2d=cycle_rep_style_2d)
-axes[0].set_title("Cycle reps at birth")
+axes[0].set_title("(a) Cycle reps at birth")
 axes[0].set_xlim((0,100))
 axes[0].set_ylim((0,100))
 
 
 forest_6_holes.plot_barcode_cycle_reps(relative_position=0.4, min_bar_length=5, coloring="bars", linewidth_cycle=1.2, ax=axes[1], show=False, remove_double_edges=True, vertex_size=1, style_2d=cycle_rep_style_2d)
-axes[1].set_title(r"Cycle reps at rel. pos. 0.4")
+axes[1].set_title(r"(b) Cycle reps at rel. pos. 0.4")
 axes[1].set_xlim((0,100))
 axes[1].set_ylim((0,100))
 
 forest_6_holes.plot_barcode(coloring="bars", sort = "length", min_bar_length=1,max_bars= 30 , ax=axes[2], bar_width = 1.0, descending=False)
-axes[2].set_title(r"$H_1$ Barcode")
+axes[2].set_title(r"(c) $H_1$ Barcode")
 axes[2].set_xlabel(None)
 style_paper_barcode(axes[2])
 

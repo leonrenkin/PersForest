@@ -33,9 +33,7 @@ class FunctionalConfig:
 FUNCTIONAL_CONFIGS = (
     FunctionalConfig("standard_landscapes", constant_one_functional, False),
     FunctionalConfig("unsigned_excess_curvature", signed_chain_excess_curvature, False),
-    FunctionalConfig("unsigned_circularity_complement", signed_chain_circularity_complement, False),
     FunctionalConfig("signed_excess_curvature", signed_chain_excess_curvature, True),
-    FunctionalConfig("signed_circularity_complement", signed_chain_circularity_complement, True),
     #FunctionalConfig("excess_curvature_signed_unsigned_diff",signed_chain_excess_curvature_diff_to_unsigned,True,),
     FunctionalConfig("avg_tendril_length", signed_chain_avg_tendril_length, True),
     FunctionalConfig("tendril_count", signed_chain_connected_components_only_signed_simplices, True),
@@ -54,10 +52,13 @@ def featurize_point_cloud(
 ):
     forest = PersistenceForest(point_cloud)
 
+    # Landscapes are evaluated exactly on stored grid points, so store them on
+    # the union of both evaluation grids.
+    landscape_grid = x_grid if x_grid_first_layer is None else np.union1d(x_grid, x_grid_first_layer)
     landscapes = forest.compute_measurement_landscapes(
         cycle_func=cycle_func,
         label=cycle_func.__name__,
-        x_grid=x_grid,
+        x_grid=landscape_grid,
         signed=signed,
         max_k=max_k,
         min_bar_length=min_bar_length,
