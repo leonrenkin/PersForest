@@ -341,15 +341,18 @@ This package accompanies the manuscript on persistent cycle progressions and
 measurement landscapes, https://doi.org/10.48550/arXiv.2512.09668. Citation
 metadata is in [`CITATION.cff`](CITATION.cff).
 
-Release `v0.1.0` is the version of the code used for the results and figures
-in the paper. It is archived on Zenodo; the DOI is shown on the GitHub release
-page. The `main` branch has since been restructured and its API differs, so
-use `v0.1.0` to reproduce the paper:
+Release `v0.1.1` is the version of the code used for the results and figures
+in the paper (Zenodo: https://doi.org/10.5281/zenodo.24978884). It is `v0.1.0`
+with the fixes needed to regenerate every figure of the paper; see the
+`CHANGELOG.md` on the `manuscript-figures` branch. The `main` branch has since
+been restructured and its API differs, so use `v0.1.1` to reproduce the paper:
 
 ```bash
-pip install "persforest @ git+https://github.com/leonrenkin/persforest.git@v0.1.0"
+pip install "persforest @ git+https://github.com/leonrenkin/persforest.git@v0.1.1"
 ```
 
-At `v0.1.0`, the figures are produced by `examples/paper-examples.py` (run from
-inside `examples/`, requires LaTeX), and the tendril regression experiment lives
-in `examples/tendril_regression/`.
+At `v0.1.1`, the figures are produced by `examples/paper-examples.py` (run from
+inside `examples/`, requires LaTeX), the tendril regression experiment lives
+in `examples/tendril_regression/`, and the scripts for the supplementary videos
+are in `examples/supplementary_videos/`. The README of `v0.1.1` describes the
+individual steps.
