@@ -1,0 +1,7 @@
+# generated videos and frames
+*.mp4
+talk/
+frames/
+_frames_*/
+_title_*/
+__pycache__/
