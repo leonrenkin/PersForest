@@ -22,8 +22,9 @@ regenerated. Results computed with `v0.1.0` are unchanged except where
   `v0.1.0` raised an error here. The featurizer now computes only the five
   feature families used in the regression figure; the unused (and slow)
   circularity-complement features were dropped. The regression figure's
-  tendril-length axis goes to 0.75, since rescaled tendril lengths reach about
-  0.69.
+  tendril-length x-axis goes to 0.75, since rescaled tendril lengths reach
+  about 0.69; the y-axes have extra headroom so the metric boxes do not cover
+  points, and both axes share the same tick step.
 
 ### Paper figures
 
