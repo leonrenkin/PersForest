@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated outputs (reproduce with the scripts in examples/ and benchmarks/)
+examples/paper_figures/
+examples/tendril_regression/outputs/
+examples/supplementary_videos/talk/
+examples/supplementary_videos/*.mp4
+examples/supplementary_videos/frames*/
+benchmarks/*.pdf
+benchmarks/*.png
+
+# OS
+.DS_Store
